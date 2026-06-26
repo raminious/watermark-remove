@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# flux-clean — convenience wrapper for the premium FLUX Kontext watermark remover.
+#
+# Usage:
+#   ./flux-clean <input> [output] [--content "scene description"] [flux_remove.py flags]
+#
+# Examples:
+#   ./flux-clean photo.jpg                         # -> photo_clean.png
+#   ./flux-clean photo.jpg out.png
+#   ./flux-clean photo.jpg out.png --content "an empty apartment living room"
+#   ./flux-clean photo.jpg --steps 32 --guidance 3.0
+set -euo pipefail
+
+# Resolve the project dir (where this script lives) so it works from anywhere.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="$DIR/venv-flux/bin/python"
+SCRIPT="$DIR/flux_remove.py"
+
+if [[ $# -lt 1 || "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  exit 0
+fi
+if [[ ! -x "$PY" ]]; then
+  echo "error: $PY not found — set up venv-flux first (see requirements-flux.txt)." >&2
+  exit 1
+fi
+
+# Flag-style invocation (e.g. -i in.jpg -o out.png): pass straight to flux_remove.py.
+if [[ "$1" == -* ]]; then
+  exec "$PY" "$SCRIPT" "$@"
+fi
+
+# Positional convenience: <input> [output] [extra flags...]
+INPUT="$1"; shift
+if [[ $# -gt 0 && "${1:-}" != -* ]]; then
+  OUTPUT="$1"; shift
+else
+  OUTPUT="${INPUT%.*}_clean.png"
+fi
+
+echo "flux-clean: $INPUT -> $OUTPUT" >&2
+exec "$PY" "$SCRIPT" -i "$INPUT" -o "$OUTPUT" "$@"

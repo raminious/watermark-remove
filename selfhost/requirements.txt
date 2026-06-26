@@ -1,0 +1,16 @@
+# Install torch for your CUDA build first, e.g. (CUDA 12.4):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch
+diffusers>=0.35
+transformers>=4.44
+accelerate
+peft
+safetensors
+sentencepiece
+protobuf
+pillow
+huggingface_hub
+hf_transfer
+optimum-quanto      # fp8 quantization (QUANT=fp8) — fits FLUX on a 24 GB GPU
+fastapi
+uvicorn[standard]

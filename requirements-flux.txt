@@ -1,0 +1,23 @@
+# Dependencies for the PREMIUM FLUX Kontext path (flux_remove.py).
+#
+# Install into a SEPARATE venv (FLUX needs a much newer diffusers than IOPaint):
+#   python3.11 -m venv venv-flux
+#   ./venv-flux/bin/pip install --upgrade pip
+#   ./venv-flux/bin/pip install -r requirements-flux.txt
+#
+# Then accept the license once at
+#   https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev
+# and authenticate:
+#   ./venv-flux/bin/huggingface-cli login
+
+torch
+torchvision
+diffusers>=0.35
+transformers>=4.44
+accelerate
+peft
+safetensors
+sentencepiece
+protobuf
+pillow
+huggingface_hub
